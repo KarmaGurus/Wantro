@@ -1,81 +1,29 @@
 # Wantro - Bucket List Tracker
 
-A modern, colorful bucket list tracker built with CustomTkinter featuring a beautiful Apple-inspired UI.
+[![Download Wantro](https://img.shields.io/badge/⬇_Download_Wantro-v1.0-blue?style=for-the-badge)](https://github.com/KarmaGurus/Wantro/releases/latest)
+
+A modern, colorful bucket list tracker built with CustomTkinter, featuring a beautiful Apple-inspired UI.
 
 ## Features
+- **Password Protection** – Secure your list with SHA256-hashed password authentication
+- **Modern UI** – Clean, pastel-colored interface with rounded buttons and smooth hover effects
+- **Item Management** – Add, view, sort, and delete bucket list items
+- **Categories** – Organize by Short Term, Long Term, or Recurring goals
+- **Data Persistence** – Automatically saves to a local file
+- **Sorting Options** – Name, cost (low-high / high-low), category
 
-- **Password Protection**: SHA256-hashed password authentication
-- **Modern UI**: Clean, pastel-colored interface with rounded buttons and smooth hover effects
-- **Item Management**: Add, view, and delete bucket list items
-- **Categories**: Organize items by Short Term, Long Term, or Recurring goals
-- **Sorting**: Sort items by name, cost (low-high/high-low), or category
-- **Data Persistence**: Automatically saves data to JSON file
-- **Responsive Design**: Adapts to window resizing
+---
 
-## Installation
+## 📥 Download
 
-1. Install Python 3.7 or higher
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+Click the button above to download the latest version of **Wantro** for Windows.  
+No installation required — just double-click the `.exe` to start.
 
-### Troubleshooting Python 3.13 Issues
+---
 
-If you're using Python 3.13 and get a `distutils` error:
-1. Run `fix_customtkinter.bat` to install a compatible version
-2. Or use the standard tkinter version: `python main_tkinter.py`
+## 📦 Installation (Source Code)
 
-## Usage
-
-Run the application:
+If you want to run Wantro from source:
 ```bash
+pip install -r requirements.txt
 python main.py
-```
-
-### Adding Items
-1. Fill in the Item Name (required)
-2. Add a Description (required)
-3. Enter Expected Cost (optional, defaults to $0.00)
-4. Select a Category from the dropdown
-5. Click "Add Item" to save
-
-### Sorting
-Use the sort buttons to organize your list by:
-- Name (alphabetical)
-- Cost (low to high or high to low)
-- Category
-
-### Data Storage
-All data is automatically saved to `data.json` in the same directory as the application.
-
-## File Structure
-
-- `main.py` - Main application code
-- `data.json` - Data storage file (created automatically)
-- `config.json` - Password configuration file (created automatically)
-- `requirements.txt` - Python dependencies
-- `README.md` - This file
-
-## Sample Data
-
-The app comes with 3 sample entries to get you started:
-- Visit Japan (Long Term)
-- Learn to Play Guitar (Short Term)  
-- Monthly Charity Donation (Recurring)
-
-## Creating an Executable
-
-To create a standalone .exe file:
-
-1. Install PyInstaller:
-   ```bash
-   pip install pyinstaller
-   ```
-
-2. Create the executable:
-   ```bash
-   pyinstaller --onefile --windowed --name Wantro main.py
-   ```
-
-The executable will be created in the `dist` folder.
