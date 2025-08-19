@@ -4,12 +4,37 @@ import os
 import hashlib
 import csv
 import random
+import sys
 from tkinter import messagebox, filedialog
 from typing import List, Dict, Any
+from PIL import Image
 
 # Set appearance mode and color theme - DARK MODE ONLY
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
+
+def get_resource_path(relative_path):
+    """Get absolute path to resource, works for dev and for PyInstaller"""
+    try:
+        # PyInstaller creates a temp folder and stores path in _MEIPASS
+        base_path = sys._MEIPASS
+    except Exception:
+        # For development, try multiple possible paths
+        possible_paths = [
+            os.path.abspath("."),  # Current directory
+            os.path.dirname(os.path.abspath(__file__)),  # Directory of this script
+            os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."),  # Parent directory
+        ]
+        
+        for path in possible_paths:
+            full_path = os.path.join(path, relative_path)
+            if os.path.exists(full_path):
+                return full_path
+        
+        # If none found, return the current directory path
+        return os.path.join(os.path.abspath("."), relative_path)
+    
+    return os.path.join(base_path, relative_path)
 
 class PasswordManager:
     def __init__(self):
@@ -133,13 +158,52 @@ class PasswordDialog:
         header_frame = ctk.CTkFrame(main_frame, fg_color=self.palette["bg_secondary"], corner_radius=15)
         header_frame.pack(fill="x", pady=(0, 20))
         
+        # Load and display logo
+        try:
+            logo_path = get_resource_path("logo.png")
+            print(f"Trying to load logo from: {logo_path}")
+            if os.path.exists(logo_path):
+                print(f"Logo found at: {logo_path}")
+                logo_image = Image.open(logo_path)
+                logo_image = logo_image.resize((64, 64), Image.Resampling.LANCZOS)
+                
+                # Use CTkImage instead of PIL ImageTk for better compatibility
+                logo_ctk_image = ctk.CTkImage(light_image=logo_image, dark_image=logo_image, size=(64, 64))
+                
+                logo_label = ctk.CTkLabel(
+                    header_frame,
+                    image=logo_ctk_image,
+                    text=""
+                )
+                logo_label.pack(pady=(20, 10))
+            else:
+                print(f"Logo not found at: {logo_path}")
+                # Fallback to emoji if logo not found
+                logo_label = ctk.CTkLabel(
+                    header_frame,
+                    text="🎯",
+                    font=ctk.CTkFont(size=64),
+                    text_color=self.palette["accent"]
+                )
+                logo_label.pack(pady=(20, 10))
+        except Exception as e:
+            print(f"Error loading logo: {e}")
+            # Fallback to emoji if logo loading fails
+            logo_label = ctk.CTkLabel(
+                header_frame,
+                text="🎯",
+                font=ctk.CTkFont(size=64),
+                text_color=self.palette["accent"]
+            )
+            logo_label.pack(pady=(20, 10))
+        
         title_label = ctk.CTkLabel(
             header_frame,
             text="Wantro",
             font=ctk.CTkFont(size=32, weight="bold"),
             text_color=self.palette["accent"]
         )
-        title_label.pack(pady=(20, 5))
+        title_label.pack(pady=(0, 5))
         
         if self.is_setup:
             subtitle_label = ctk.CTkLabel(
@@ -376,13 +440,48 @@ class SettingsPanel:
         header_frame = ctk.CTkFrame(settings_container, fg_color=self.palette["bg_secondary"], corner_radius=15)
         header_frame.pack(fill="x", pady=(0, 20))
         
+        # Load and display logo
+        try:
+            logo_path = get_resource_path("logo.png")
+            if os.path.exists(logo_path):
+                logo_image = Image.open(logo_path)
+                logo_image = logo_image.resize((48, 48), Image.Resampling.LANCZOS)
+                
+                # Use CTkImage instead of PIL ImageTk for better compatibility
+                logo_ctk_image = ctk.CTkImage(light_image=logo_image, dark_image=logo_image, size=(48, 48))
+                
+                logo_label = ctk.CTkLabel(
+                    header_frame,
+                    image=logo_ctk_image,
+                    text=""
+                )
+                logo_label.pack(pady=(15, 5))
+            else:
+                # Fallback to emoji if logo not found
+                logo_label = ctk.CTkLabel(
+                    header_frame,
+                    text="🎯",
+                    font=ctk.CTkFont(size=48),
+                    text_color=self.palette["accent"]
+                )
+                logo_label.pack(pady=(15, 5))
+        except Exception as e:
+            # Fallback to emoji if logo loading fails
+            logo_label = ctk.CTkLabel(
+                header_frame,
+                text="🎯",
+                font=ctk.CTkFont(size=48),
+                text_color=self.palette["accent"]
+            )
+            logo_label.pack(pady=(15, 5))
+        
         title_label = ctk.CTkLabel(
             header_frame, 
             text="Settings", 
             font=ctk.CTkFont(size=24, weight="bold"),
             text_color=self.palette["accent"]
         )
-        title_label.pack(pady=15)
+        title_label.pack(pady=(0, 15))
         
         content_frame = ctk.CTkFrame(settings_container, fg_color="transparent")
         content_frame.pack(fill="both", expand=True)
@@ -583,6 +682,42 @@ class ProfilePanel:
         
         header = ctk.CTkFrame(container, fg_color=self.palette["bg_secondary"], corner_radius=15, border_width=2, border_color=self.palette["border"])
         header.pack(fill="x", pady=(0, 20))
+        
+        # Load and display logo
+        try:
+            logo_path = get_resource_path("logo.png")
+            if os.path.exists(logo_path):
+                logo_image = Image.open(logo_path)
+                logo_image = logo_image.resize((48, 48), Image.Resampling.LANCZOS)
+                
+                # Use CTkImage instead of PIL ImageTk for better compatibility
+                logo_ctk_image = ctk.CTkImage(light_image=logo_image, dark_image=logo_image, size=(48, 48))
+                
+                logo_label = ctk.CTkLabel(
+                    header,
+                    image=logo_ctk_image,
+                    text=""
+                )
+                logo_label.pack(pady=(20, 5))
+            else:
+                # Fallback to emoji if logo not found
+                logo_label = ctk.CTkLabel(
+                    header,
+                    text="🎯",
+                    font=ctk.CTkFont(size=48),
+                    text_color=self.palette["accent"]
+                )
+                logo_label.pack(pady=(20, 5))
+        except Exception as e:
+            # Fallback to emoji if logo loading fails
+            logo_label = ctk.CTkLabel(
+                header,
+                text="🎯",
+                font=ctk.CTkFont(size=48),
+                text_color=self.palette["accent"]
+            )
+            logo_label.pack(pady=(20, 5))
+        
         title = ctk.CTkLabel(
             header, 
             text="Your Profile", 
@@ -604,13 +739,41 @@ class ProfilePanel:
         
         avatar_frame = ctk.CTkFrame(inner, fg_color="transparent")
         avatar_frame.pack(pady=(0, 20))
-        avatar_label = ctk.CTkLabel(
-            avatar_frame, 
-            text="👤", 
-            font=ctk.CTkFont(size=64), 
-            text_color=self.palette["accent"]
-        )
-        avatar_label.pack()
+        
+        # Load and display logo as avatar
+        try:
+            logo_path = get_resource_path("logo.png")
+            if os.path.exists(logo_path):
+                logo_image = Image.open(logo_path)
+                logo_image = logo_image.resize((64, 64), Image.Resampling.LANCZOS)
+                
+                # Use CTkImage instead of PIL ImageTk for better compatibility
+                logo_ctk_image = ctk.CTkImage(light_image=logo_image, dark_image=logo_image, size=(64, 64))
+                
+                avatar_label = ctk.CTkLabel(
+                    avatar_frame, 
+                    image=logo_ctk_image, 
+                    text=""
+                )
+                avatar_label.pack()
+            else:
+                # Fallback to emoji if logo not found
+                avatar_label = ctk.CTkLabel(
+                    avatar_frame, 
+                    text="👤", 
+                    font=ctk.CTkFont(size=64), 
+                    text_color=self.palette["accent"]
+                )
+                avatar_label.pack()
+        except Exception as e:
+            # Fallback to emoji if logo loading fails
+            avatar_label = ctk.CTkLabel(
+                avatar_frame, 
+                text="👤", 
+                font=ctk.CTkFont(size=64), 
+                text_color=self.palette["accent"]
+            )
+            avatar_label.pack()
         
         name_row = ctk.CTkFrame(inner, fg_color=self.palette["bg_secondary"], corner_radius=10)
         name_row.pack(fill="x", pady=(0, 10))
@@ -755,7 +918,7 @@ class ProfilePanel:
         self.frame.pack_forget()
 
 class SplashScreen:
-    def __init__(self, parent, on_complete, duration=1500, palette=None):
+    def __init__(self, parent, on_complete, duration=780, palette=None):
         self.parent = parent
         self.on_complete = on_complete
         self.duration = duration
@@ -774,6 +937,14 @@ class SplashScreen:
         self.window.overrideredirect(True)
         self.window.attributes('-topmost', True)
         self.window.attributes('-alpha', 0.0)
+        
+        # Set splash screen icon
+        try:
+            icon_path = get_resource_path("logo.ico")
+            if os.path.exists(icon_path):
+                self.window.iconbitmap(icon_path)
+        except Exception as e:
+            print(f"Could not set splash icon: {e}")
         
         self.window.update_idletasks()
         x = (self.window.winfo_screenwidth() // 2) - (640 // 2)
@@ -802,14 +973,40 @@ class SplashScreen:
         top.pack_propagate(False)
         top.configure(height=240)
         
-        self.logo_font = ctk.CTkFont(size=80, weight="bold")
-        self.logo = ctk.CTkLabel(top, text="🎯", font=self.logo_font, text_color=self.palette["accent"], height=120)
-        self.logo.pack(pady=(20, 8))
+        # Load and display logo
+        try:
+            logo_path = get_resource_path("logo.png")
+            print(f"Trying to load logo from: {logo_path}")
+            if os.path.exists(logo_path):
+                print(f"Logo found at: {logo_path}")
+                logo_image = Image.open(logo_path)
+                logo_image = logo_image.resize((120, 120), Image.Resampling.LANCZOS)
+                
+                # Use CTkImage instead of PIL ImageTk for better compatibility
+                logo_ctk_image = ctk.CTkImage(light_image=logo_image, dark_image=logo_image, size=(120, 120))
+                
+                self.logo = ctk.CTkLabel(top, image=logo_ctk_image, text="", height=120)
+                self.logo.pack(pady=(20, 8))
+                
+                # Set logo_font for pulse animation (even though we won't use it for text)
+                self.logo_font = ctk.CTkFont(size=80, weight="bold")
+            else:
+                print(f"Logo not found at: {logo_path}")
+                # Fallback to emoji if logo not found
+                self.logo_font = ctk.CTkFont(size=80, weight="bold")
+                self.logo = ctk.CTkLabel(top, text="🎯", font=self.logo_font, text_color=self.palette["accent"], height=120)
+                self.logo.pack(pady=(20, 8))
+        except Exception as e:
+            print(f"Error loading logo: {e}")
+            # Fallback to emoji if logo loading fails
+            self.logo_font = ctk.CTkFont(size=80, weight="bold")
+            self.logo = ctk.CTkLabel(top, text="🎯", font=self.logo_font, text_color=self.palette["accent"], height=120)
+            self.logo.pack(pady=(20, 8))
         
         title = ctk.CTkLabel(top, text="Wantro", font=ctk.CTkFont(size=44, weight="bold"), text_color=self.palette["accent"])
         title.pack()
         
-        tagline = ctk.CTkLabel(top, text="Your Personal Bucket List Tracker", font=ctk.CTkFont(size=16), text_color=self.palette["text_secondary"])
+        tagline = ctk.CTkLabel(top, text="Your Personal Bucket List Tracker", font=ctk.CTkFont(size=18, weight="normal"), text_color=self.palette["text_secondary"])
         tagline.pack(pady=(0, 24))
         
         middle = ctk.CTkFrame(card, fg_color="transparent")
@@ -874,6 +1071,14 @@ class WantroApp:
         self.root.title("Wantro - Bucket List Tracker")
         self.root.geometry("1000x700")
         self.root.minsize(800, 600)
+        
+        # Set application icon
+        try:
+            icon_path = get_resource_path("logo.ico")
+            if os.path.exists(icon_path):
+                self.root.iconbitmap(icon_path)
+        except Exception as e:
+            print(f"Could not set icon: {e}")
         
         self._center_root_window()
         
@@ -1158,21 +1363,64 @@ class WantroApp:
         title_frame = ctk.CTkFrame(header_content, fg_color="transparent", height=60)
         title_frame.pack(side="left", fill="x", expand=True)
         
+        # Logo and title container
+        logo_title_container = ctk.CTkFrame(title_frame, fg_color="transparent")
+        logo_title_container.pack(anchor="center")
+        
+        # Load and display logo
+        try:
+            logo_path = get_resource_path("logo.png")
+            print(f"Main header - Trying to load logo from: {logo_path}")
+            if os.path.exists(logo_path):
+                print(f"Main header - Logo found at: {logo_path}")
+                logo_image = Image.open(logo_path)
+                logo_image = logo_image.resize((80, 80), Image.Resampling.LANCZOS)
+                
+                # Use CTkImage instead of PIL ImageTk for better compatibility
+                logo_ctk_image = ctk.CTkImage(light_image=logo_image, dark_image=logo_image, size=(60, 60))
+                
+                logo_label = ctk.CTkLabel(
+                    logo_title_container,
+                    image=logo_ctk_image,
+                    text=""
+                )
+                logo_label.pack(side="left", padx=(0, 15))
+            else:
+                print(f"Main header - Logo not found at: {logo_path}")
+                # Fallback to emoji if logo not found
+                logo_label = ctk.CTkLabel(
+                    logo_title_container,
+                    text="🎯",
+                    font=ctk.CTkFont(size=48),
+                    text_color=self.palette["accent"]
+                )
+                logo_label.pack(side="left", padx=(0, 15))
+        except Exception as e:
+            print(f"Main header - Error loading logo: {e}")
+            # Fallback to emoji if logo loading fails
+            logo_label = ctk.CTkLabel(
+                logo_title_container,
+                text="🎯",
+                font=ctk.CTkFont(size=48),
+                text_color=self.palette["accent"]
+            )
+            logo_label.pack(side="left", padx=(0, 15))
+        
         title_label = ctk.CTkLabel(
-            title_frame, 
+            logo_title_container, 
             text="Wantro", 
             font=ctk.CTkFont(size=32, weight="bold"),
             text_color=self.palette["accent"]
         )
-        title_label.pack(anchor="center")
+        title_label.pack(side="left")
         
         subtitle_label = ctk.CTkLabel(
             title_frame,
             text="Your Personal Bucket List Tracker",
-            font=ctk.CTkFont(size=16),
+            font=ctk.CTkFont(size=20, weight="normal"),
             text_color=self.palette["text_secondary"]
         )
-        subtitle_label.pack(anchor="center")
+        subtitle_label.pack(anchor="center", pady=(5, 0))
         
         # Profile dropdown on the right
         profile_frame = ctk.CTkFrame(header_content, fg_color="transparent", width=150)

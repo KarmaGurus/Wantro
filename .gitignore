@@ -1,1 +1,37 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyInstaller
+build/
 dist/
+*.spec
+*.exe
+*.ico
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# IDE/editor settings
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Batch file artifacts
+*.bat~ 
+
+# Ignore pip cache
+pip-log.txt
+pip-delete-this-directory.txt
