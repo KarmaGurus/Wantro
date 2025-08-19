@@ -1,6 +1,6 @@
 # Wantro - Bucket List Tracker
 
-[![Download Wantro](https://img.shields.io/badge/⬇_Download_Wantro-v1.0-blue?style=for-the-badge)](https://github.com/KarmaGurus/Wantro/releases/latest)
+[![Download Wantro](https://img.shields.io/badge/⬇_Download_Wantro-v1.1-blue?style=for-the-badge)](https://github.com/KarmaGurus/Wantro/releases/latest)
 
 A modern, colorful bucket list tracker built with CustomTkinter, featuring a beautiful Apple-inspired UI.
 
