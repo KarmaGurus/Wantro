@@ -114,7 +114,7 @@ class PasswordManager:
                 os.remove(file)
 
 class PasswordDialog:
-    def __init__(self, parent, is_setup=False, initial_name=""):
+    def __init__(self, parent, is_setup=False, initial_name="", verifier=None):
         self.dialog = ctk.CTkToplevel(parent)
         self.dialog.title("Wantro - Login" if not is_setup else "Wantro - Setup")
         self.dialog.geometry("480x400" if not is_setup else "480x580")
@@ -145,6 +145,7 @@ class PasswordDialog:
         
         self.is_setup = is_setup
         self.initial_name = initial_name
+        self.verifier = verifier
         self.result = None
         
         self.create_widgets()
@@ -396,6 +397,9 @@ class PasswordDialog:
         password = self.password_entry.get().strip()
         if not password:
             messagebox.showerror("Error", "Please enter a password.")
+            return
+        if self.verifier is not None and not self.verifier(password):
+            messagebox.showerror("Error", "Incorrect password.")
             return
         self.result = password
         self.dialog.destroy()
@@ -1177,7 +1181,12 @@ class WantroApp:
             else:
                 return False
         else:
-            dialog = PasswordDialog(self.root, is_setup=False, initial_name=self.password_manager.get_name())
+            dialog = PasswordDialog(
+                self.root,
+                is_setup=False,
+                initial_name=self.password_manager.get_name(),
+                verifier=self.password_manager.verify_password,
+            )
             password = dialog.show()
             
             if password and self.password_manager.verify_password(password):
@@ -1705,11 +1714,11 @@ class WantroApp:
         }
         
         self.items.append(new_item)
-        
-        try:
-            self.save_data()
-        except:
-            pass
+
+        if not self.save_data():
+            self.items.pop()
+            messagebox.showerror("Error", "Could not save this item. It was not added.")
+            return
         
         self.filtered_items = self.items.copy()
         self.update_display()
@@ -1930,8 +1939,10 @@ class WantroApp:
         try:
             with open(self.data_file, 'w') as f:
                 json.dump(self.items, f, indent=2)
+            return True
         except Exception as e:
             print(f"Error saving data: {e}")
+            return False
             
     def run(self):
         self.root.mainloop()
